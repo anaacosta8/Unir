@@ -1,0 +1,882 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNIR | Unindo forças, construindo alianças</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f2f5fa;
+    color: #101828;
+}
+
+/* CABEÇALHO */
+
+header {
+    background: #050b16;
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    background: white;
+    border-radius: 8px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav button {
+    color: white;
+    background: transparent;
+    border: none;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+nav button:hover,
+nav button.ativo {
+    background: #063b83;
+}
+
+/* BANNER */
+
+.banner {
+    width: 100%;
+    max-height: 390px;
+    object-fit: cover;
+    display: block;
+}
+
+/* NAVEGAÇÃO ENTRE PÁGINAS */
+
+.pagina {
+    display: none;
+    min-height: 65vh;
+}
+
+.pagina.ativa {
+    display: block;
+}
+
+section {
+    padding: 55px 8%;
+    text-align: center;
+}
+
+section h2 {
+    color: #063b83;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+/* INÍCIO */
+
+.apresentacao {
+    background: #063b83;
+    color: white;
+    padding: 70px 20px;
+}
+
+.apresentacao h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.apresentacao p {
+    font-size: 18px;
+    margin-bottom: 25px;
+    line-height: 1.7;
+}
+
+.botao {
+    display: inline-block;
+    background: white;
+    color: #063b83;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    border: none;
+}
+
+.institucional {
+    background: #e7effa;
+}
+
+.institucional p {
+    line-height: 1.8;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* HISTÓRIA */
+
+.historia {
+    background: white;
+    text-align: left;
+    padding: 65px 12%;
+}
+
+.historia h2 {
+    text-align: center;
+}
+
+.historia h3 {
+    color: #063b83;
+    text-align: center;
+    font-size: 21px;
+    margin: 30px auto;
+    max-width: 750px;
+}
+
+.historia p {
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.frase-final {
+    background: #063b83;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-top: 35px;
+    text-align: center;
+}
+
+.frase-final p,
+.frase-final h3 {
+    color: white;
+}
+
+/* EQUIPE */
+
+.equipe {
+    background: white;
+}
+
+.equipe-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.integrante {
+    background: #f2f5fa;
+    padding: 28px 20px;
+    border-radius: 12px;
+    width: 245px;
+    border-top: 5px solid #063b83;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.integrante-inicial {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    background: #063b83;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 0 auto 18px;
+}
+
+.integrante h3 {
+    color: #063b83;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.integrante p {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.cargo {
+    display: inline-block;
+    background: #e7effa;
+    color: #063b83;
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin: 10px 0 15px;
+}
+
+/* ELEIÇÕES */
+
+.eleicoes {
+    background: #e7effa;
+}
+
+.santinho {
+    max-width: 420px;
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 30px auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #00000020;
+}
+
+.numero-eleitoral {
+    color: #063b83;
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+/* PROPOSTAS */
+
+.propostas {
+    background: #f2f5fa;
+}
+
+.propostas-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.card {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    width: 300px;
+    box-shadow: 0 3px 12px #00000012;
+    text-align: left;
+    border: none;
+    border-top: 5px solid #063b83;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px #00000020;
+}
+
+.card h3 {
+    color: #063b83;
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.card p {
+    line-height: 1.7;
+}
+
+.categoria {
+    display: inline-block;
+    margin-top: 18px;
+    background: #e7effa;
+    color: #063b83;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* DETALHES DAS PROPOSTAS */
+
+.detalhe {
+    background: white;
+    text-align: left;
+    padding: 65px 12%;
+}
+
+.detalhe img {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    background: #e7effa;
+}
+
+/* RECICLA VIVE */
+
+#recicla img {
+    max-height: 280px;
+    width: 70%;
+    display: block;
+    margin: 0 auto 25px;
+    object-fit: contain;
+}
+
+.detalhe h3 {
+    color: #063b83;
+    margin: 25px 0 12px;
+}
+
+.detalhe p,
+.detalhe li {
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.detalhe ul {
+    padding-left: 25px;
+    margin-bottom: 25px;
+}
+
+.voltar {
+    display: inline-block;
+    background: #063b83;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* PARTICIPAÇÃO E CONTATO */
+
+.participacao {
+    background: #063b83;
+    color: white;
+    padding: 70px 8%;
+}
+
+.participacao h2,
+.participacao h3 {
+    color: white;
+}
+
+.participacao h3 {
+    font-size: 22px;
+    margin: 25px 0 18px;
+}
+
+.participacao p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.participacao .botao {
+    display: inline-block;
+    margin: 20px 0 15px;
+    cursor: default;
+    pointer-events: none;
+}
+
+/* RODAPÉ */
+
+footer {
+    background: #050b16;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* CELULARES */
+
+@media (max-width: 650px) {
+    header {
+        flex-direction: column;
+    }
+
+    nav {
+        justify-content: center;
+    }
+
+    nav button {
+        font-size: 13px;
+    }
+
+    .apresentacao h1 {
+        font-size: 28px;
+    }
+
+    .historia,
+    .detalhe {
+        padding: 45px 8%;
+    }
+
+    .card,
+    .integrante {
+        width: 100%;
+    }
+
+    #recicla img {
+        width: 100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <img src="./unir-logo.jpg" alt="Logo oficial da UNIR">
+        <span>UNIR</span>
+    </div>
+
+    <nav>
+        <button class="ativo" data-pagina="inicio">Início</button>
+        <button data-pagina="historia">Nossa história</button>
+        <button data-pagina="equipe">Nossa equipe</button>
+        <button data-pagina="eleicoes">Eleições</button>
+        <button data-pagina="propostas">Propostas</button>
+        <button data-pagina="participar">Participação</button>
+    </nav>
+</header>
+
+<img src="./unir-banner.jpg" alt="Banner oficial da UNIR" class="banner">
+
+<main>
+
+<!-- INÍCIO -->
+
+<div id="inicio" class="pagina ativa">
+
+    <div class="apresentacao">
+        <h1>Unindo forças, construindo alianças.</h1>
+        <p>Uma cidade melhor começa com união, diálogo e participação.</p>
+
+        <button class="botao" data-pagina="propostas">
+            Conheça nossas propostas
+        </button>
+    </div>
+
+    <section class="institucional">
+        <h2>Quem somos</h2>
+        <p>
+            A UNIR é um movimento de centro-esquerda, unido desde 2022,
+            fundamentado na democracia, na justiça social, na ética,
+            na transparência e na participação popular.
+            Acreditamos que a transformação de Franca acontece
+            quando as pessoas têm voz e oportunidades.
+        </p>
+    </section>
+
+</div>
+
+<!-- NOSSA HISTÓRIA -->
+
+<div id="historia" class="pagina">
+    <section class="historia">
+
+        <h2>Nossa história</h2>
+
+        <h3>
+            Toda transformação começa quando alguém percebe
+            que a realidade pode ser diferente.
+        </h3>
+
+        <p>
+            A UNIR nasceu da vontade de dar voz a quem muitas vezes
+            não encontra espaço para ser ouvido. Nasceu da compreensão
+            de que existem pessoas com sonhos, capacidades e ideias,
+            mas que nem sempre encontram as oportunidades necessárias
+            para desenvolvê-los.
+        </p>
+
+        <p>
+            Acreditamos que uma sociedade não pode avançar deixando
+            pessoas para trás. Não podemos falar de desenvolvimento
+            sem falar de educação, de inclusão, de acessibilidade
+            e de respeito às diferenças.
+        </p>
+
+        <p>
+            Nossa preocupação começa com os estudantes que enfrentam
+            dificuldades para permanecer na escola, especialmente
+            aqueles que dependem do ensino noturno, e com as pessoas
+            com deficiência que ainda encontram barreiras para
+            participar plenamente da sociedade.
+        </p>
+
+        <p>
+            Também acreditamos que o desenvolvimento precisa caminhar
+            junto com a responsabilidade ambiental, a geração de
+            oportunidades e o fortalecimento da comunidade.
+        </p>
+
+        <p>
+            Foi a partir desses ideais que construímos a UNIR:
+            um movimento fundamentado na ética, na transparência,
+            na democracia, na justiça social e na união.
+        </p>
+
+        <p>
+            Defendemos um poder público comprometido com a população,
+            que planeje melhor suas ações, cuide dos recursos,
+            ofereça serviços de qualidade e garanta infraestrutura
+            e educação adequadas.
+        </p>
+
+        <p>
+            Acreditamos que as mudanças precisam sair do papel.
+            Por isso, buscamos construir parcerias, desenvolver
+            projetos e aproximar pessoas que compartilham
+            o desejo de contribuir.
+        </p>
+
+        <p>
+            Sonhamos com uma Franca mais escolarizada, mais verde,
+            mais inclusiva, reconhecida por suas oportunidades,
+            pela geração de empregos e pelo desenvolvimento
+            de projetos sociais.
+        </p>
+
+        <p>
+            Não acreditamos que uma única pessoa seja capaz
+            de transformar tudo. Acreditamos na força da participação,
+            no diálogo e na construção coletiva.
+        </p>
+
+        <p>
+            Porque uma ideia pode começar com uma pessoa,
+            mas ganha força quando encontra outras pessoas
+            dispostas a construir junto.
+        </p>
+
+        <div class="frase-final">
+            <p>
+                A UNIR nasceu para lembrar que ninguém precisa
+                caminhar sozinho e que a transformação de uma
+                comunidade começa quando todos têm a oportunidade
+                de participar.
+            </p>
+            <h3>A união faz a força.</h3>
+        </div>
+
+    </section>
+</div>
+
+<!-- NOSSA EQUIPE -->
+
+<div id="equipe" class="pagina">
+    <section class="equipe">
+
+        <h2>Nossa equipe</h2>
+        <p>Conheça as pessoas que compõem a equipe da UNIR.</p>
+
+        <div class="equipe-grid">
+
+            <div class="integrante">
+                <div class="integrante-inicial">JG</div>
+                <h3>João Gabriel</h3>
+                <span class="cargo">Presidente</span>
+                <p>Coordenação geral e representação institucional da UNIR.</p>
+            </div>
+
+            <div class="integrante">
+                <div class="integrante-inicial">ME</div>
+                <h3>Maria Eduarda</h3>
+                <span class="cargo">Vice-presidente</span>
+                <p>Apoio à presidência e articulação entre os integrantes.</p>
+            </div>
+
+            <div class="integrante">
+                <div class="integrante-inicial">AG</div>
+                <h3>Amabile Gianna</h3>
+                <span class="cargo">Secretária-geral</span>
+                <p>Organização de reuniões, registros, documentos e atividades.</p>
+            </div>
+
+            <div class="integrante">
+                <div class="integrante-inicial">BR</div>
+                <h3>Beatriz Ruiz</h3>
+                <span class="cargo">Diretora de Projetos e Participação Popular</span>
+                <p>Acompanhamento das propostas e diálogo com a comunidade.</p>
+            </div>
+
+        </div>
+    </section>
+</div>
+
+<!-- ELEIÇÕES -->
+
+<div id="eleicoes" class="pagina">
+    <section class="eleicoes">
+
+        <h2>Informações eleitorais</h2>
+        <p>Material de apresentação da candidatura.</p>
+
+        <img
+            src="./santinho.jpg"
+            alt="Santinho de Ana Laura Costa, candidata a vereadora, número 30777, partido UNIR"
+            class="santinho"
+        >
+
+        <h3>Ana Laura Costa</h3>
+        <p class="numero-eleitoral">30777</p>
+        <p>Partido UNIR</p>
+
+    </section>
+</div>
+
+<!-- PROPOSTAS -->
+
+<div id="propostas" class="pagina">
+    <section class="propostas">
+
+        <h2>Nossas três propostas</h2>
+        <p>Selecione uma proposta para conhecer os detalhes.</p>
+
+        <div class="propostas-grid">
+
+            <button class="card" data-pagina="marcha">
+                <h3>Marcha da Educação</h3>
+                <p>Mais oportunidades e melhorias para o ensino noturno.</p>
+                <span class="categoria">Conhecer proposta →</span>
+            </button>
+
+            <button class="card" data-pagina="recicla">
+                <h3>Recicla Vive</h3>
+                <p>Reciclagem, geração de renda e oportunidades de trabalho.</p>
+                <span class="categoria">Conhecer proposta →</span>
+            </button>
+
+            <button class="card" data-pagina="inclusao">
+                <h3>Inclusão</h3>
+                <p>Educação, acessibilidade e emprego sem barreiras.</p>
+                <span class="categoria">Conhecer proposta →</span>
+            </button>
+
+        </div>
+    </section>
+</div>
+
+<!-- MARCHA DA EDUCAÇÃO -->
+
+<div id="marcha" class="pagina">
+    <section class="detalhe">
+
+        <img src="./educacao.jpg" alt="Estudantes em sala de aula">
+
+        <h2>Marcha da Educação</h2>
+
+        <p>
+            Um programa voltado à recuperação e ao fortalecimento
+            do ensino noturno em Franca, garantindo oportunidades
+            para estudantes que precisam conciliar os estudos
+            com trabalho e outras responsabilidades.
+        </p>
+
+        <h3>O que propomos?</h3>
+
+        <ul>
+            <li>Ampliar a oferta de vagas no ensino noturno.</li>
+            <li>Melhorar a infraestrutura das escolas.</li>
+            <li>Oferecer acompanhamento pedagógico.</li>
+            <li>Combater a evasão escolar.</li>
+        </ul>
+
+        <button class="voltar" data-pagina="propostas">
+            ← Voltar às propostas
+        </button>
+
+    </section>
+</div>
+
+<!-- RECICLA VIVE -->
+
+<div id="recicla" class="pagina">
+    <section class="detalhe">
+
+        <img src="./recicla.jpg" alt="Reciclagem e trabalho sustentável">
+
+        <h2>Recicla Vive</h2>
+
+        <p>
+            Uma iniciativa em parceria com o projeto
+            "Onde Há Rede Há Renda", que busca unir
+            responsabilidade ambiental, capacitação e
+            geração de oportunidades de trabalho e renda.
+        </p>
+
+        <h3>O que propomos?</h3>
+
+        <ul>
+            <li>Incentivar a coleta e a separação de recicláveis.</li>
+            <li>Estimular o reaproveitamento de materiais.</li>
+            <li>Promover oficinas e capacitação.</li>
+            <li>Gerar oportunidades de emprego e renda.</li>
+        </ul>
+
+        <button class="voltar" data-pagina="propostas">
+            ← Voltar às propostas
+        </button>
+
+    </section>
+</div>
+
+<!-- INCLUSÃO -->
+
+<div id="inclusao" class="pagina">
+    <section class="detalhe">
+
+        <img src="./inclusao.jpg" alt="Educação e inclusão de pessoas com deficiência">
+
+        <h2>Inclusão: oportunidades sem barreiras</h2>
+
+        <p>
+            Uma proposta para construir uma Franca mais acessível,
+            garantindo direitos e oportunidades às pessoas com
+            deficiência em todas as etapas da vida.
+        </p>
+
+        <h3>O que propomos?</h3>
+
+        <ul>
+            <li>Ampliar vagas escolares para crianças e adolescentes com deficiência.</li>
+            <li>Melhorar a acessibilidade nas escolas e nos espaços públicos.</li>
+            <li>Garantir apoio e acompanhamento adequado aos estudantes.</li>
+            <li>Incentivar a contratação e a qualificação profissional de pessoas com deficiência.</li>
+        </ul>
+
+        <button class="voltar" data-pagina="propostas">
+            ← Voltar às propostas
+        </button>
+
+    </section>
+</div>
+
+<!-- PARTICIPAÇÃO E CONTATO -->
+
+<div id="participar" class="pagina">
+    <section class="participacao">
+
+        <h2>Faça parte da UNIR!</h2>
+
+        <p>
+            Acreditamos que a transformação acontece
+            quando as pessoas se unem e participam.
+        </p>
+
+        <span class="botao">Filie-se</span>
+
+        <h3>Entre em contato</h3>
+
+        <p>
+            <strong>E-mail:</strong>
+            partidounir@gmail.com
+        </p>
+
+        <p>
+            <strong>Telefone:</strong>
+            (16) 99307-7771
+        </p>
+
+        <p>
+            <strong>UNIR — Unindo forças, construindo alianças.</strong>
+        </p>
+
+    </section>
+</div>
+
+</main>
+
+<!-- RODAPÉ -->
+
+<footer>
+    <p>UNIR | Movimento unido desde 2022</p>
+    <p>A união faz a força.</p>
+    <p>Projeto acadêmico</p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+function abrirPagina(nome) {
+
+    const paginas = document.querySelectorAll(".pagina");
+    const botoes = document.querySelectorAll("nav button");
+
+    paginas.forEach(pagina => {
+        pagina.classList.remove("ativa");
+    });
+
+    botoes.forEach(botao => {
+        botao.classList.remove("ativo");
+    });
+
+    const destino = document.getElementById(nome);
+
+    if (destino) {
+        destino.classList.add("ativa");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    }
+
+    const botaoMenu = document.querySelector(
+        'nav button[data-pagina="' + nome + '"]'
+    );
+
+    if (botaoMenu) {
+        botaoMenu.classList.add("ativo");
+    }
+
+    history.replaceState(null, "", "#" + nome);
+}
+
+/* CLIQUES NOS BOTÕES DE NAVEGAÇÃO */
+
+document.querySelectorAll("[data-pagina]").forEach(botao => {
+    botao.addEventListener("click", function() {
+        abrirPagina(this.dataset.pagina);
+    });
+});
+
+/* ABRIR A PÁGINA INDICADA NO ENDEREÇO */
+
+const paginaInicial = window.location.hash.replace("#", "");
+
+if (paginaInicial && document.getElementById(paginaInicial)) {
+    abrirPagina(paginaInicial);
+} else {
+    abrirPagina("inicio");
+}
+</script>
+
+</body>
+</html>
